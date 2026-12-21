@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Grup 21 - Proje Planı ve Görev Dağılımı</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; line-height: 1.55; color: #222; max-width: 850px; margin: 30px auto; padding: 0 20px; }
+  h1 { color: #1a365d; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; font-size: 24px; }
+  h2 { color: #2b6cb0; margin-top: 24px; font-size: 18px; border-left: 4px solid #2b6cb0; padding-left: 10px; }
+  h3 { color: #2d3748; margin-top: 16px; font-size: 15px; }
+  .box { background: #f7fafc; border: 1px solid #cbd5e0; border-radius: 6px; padding: 12px 16px; margin: 12px 0; }
+  .role { background: #fff; border: 1px solid #e2e8f0; border-left: 5px solid #3182ce; border-radius: 6px; padding: 12px 16px; margin: 14px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+  th, td { border: 1px solid #cbd5e0; padding: 8px 10px; text-align: left; }
+  th { background: #edf2f7; color: #1a365d; }
+  .badge { display: inline-block; background: #ebf8ff; color: #2b6cb0; padding: 2px 8px; border-radius: 4px; font-weight: bold; font-size: 12px; }
+</style>
+</head>
+<body>
+
+<h1>EFC413 Dönem Projesi — Grup 21 Görev Dağılımı ve Yol Haritası</h1>
+
+<div class="box">
+  <strong>Seçilen Proje:</strong> Project 10 — Evolutionary Knowledge-Guided Search<br>
+  <strong>Seçilen Problem Ortamı:</strong> Grid Labirent / Engelli Navigasyon (2D Harita)<br>
+  <strong>Programlama Dili:</strong> Python<br>
+  <strong>Teslim &amp; Sunum:</strong> Dönemin son haftası (5 dakikalık sunum + ALMS'ye tüm çıktıların yüklenmesi)
+</div>
+
+<h2>1. Projenin Özeti (Ne Yapacağız?)</h2>
+<p>
+  Klasik <strong>A* (A-Star)</strong> arama algoritmasını, <strong>Genetik Algoritma (GA)</strong> ile evrimleştirilen
+  <strong>yorumlanabilir sembolik kurallarla</strong> güçlendireceğiz. Kurallar, A* algoritmasının hangi yöne/aksiyona öncelik vereceğini
+  veya eşitlik durumlarında (tie-breaking) hangi düğümü seçeceğini yönlendirecek.
+</p>
+<p>Deneylerde şu <strong>4 yöntemi</strong> aynı haritalar üzerinde karşılaştıracağız:</p>
+<ol>
+  <li><strong>Standart A*:</strong> Klasik Manhattan mesafesi kullanan temel algoritma.</li>
+  <li><strong>El ile Kurallı A* (Handcrafted):</strong> Bizim elle yazdığımız mantıksal yönlendirme kuralları.</li>
+  <li><strong>Rastgele Kurallı A* (Random):</strong> Rastgele seçilmiş kurallar (kontrol grubu).</li>
+  <li><strong>Evrimleştirilmiş Kurallı A* (Evolved - GA):</strong> Genetik Algoritma ile öğrenilmiş en iyi kurallar.</li>
+</ol>
+
+<h2>2. 4 Kişilik Detaylı Görev Dağılımı</h2>
+
+<div class="role">
+  <h3><span class="badge">Üye 1 (Koordinatör)</span> Ortam &amp; Standart A* Geliştiricisi</h3>
+  <ul>
+    <li><strong>Görev 1:</strong> 2D Grid Labirent ortamını oluşturmak (başlangıç, hedef, duvarlar/engeller, farklı zorlukta harita üretici).</li>
+    <li><strong>Görev 2:</strong> Standart A* algoritmasını Python'da yazmak (genişletilen düğüm sayısı, çalışma süresi ve yol uzunluğunu döndürecek şekilde).</li>
+    <li><strong>Görev 3:</strong> El ile yazılmış (Handcrafted) birkaç temel mantıksal kural ekleyip A* ile test etmek.</li>
+    <li><strong>Görev 4:</strong> Diğer üyelerin yazdığı kodları tek bir projede birleştirmek ve son kontrolü yapmak.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3><span class="badge">Üye 2</span> Evrimsel Algoritma (GA) &amp; Kural Temsili Geliştiricisi</h3>
+  <ul>
+    <li><strong>Görev 1:</strong> Sembolik kuralların kromozom yapısını tasarlamak (örneğin: "hedef sağdaysa ve sağ boşsa öncelik ver", "çıkmaz sokağa yakınsa ceza ver" gibi kuralların aktif/pasif veya ağırlıklı temsili).</li>
+    <li><strong>Görev 2:</strong> Genetik Algoritma (GA) döngüsünü yazmak: Popülasyon oluşturma, Seçilim (Selection), Çaprazlama (Crossover), Mutasyon (Mutation).</li>
+    <li><strong>Görev 3:</strong> Fitness fonksiyonunu tanımlamak (amaç: daha az düğüm genişleterek en kısa yolu bulmak).</li>
+    <li><strong>Görev 4:</strong> Kontrol grubu olan <strong>Rastgele Kurallı A*</strong> yöntemini hazırlamak.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3><span class="badge">Üye 3</span> Deneyler, Performans Ölçümü &amp; Görselleştirme</h3>
+  <ul>
+    <li><strong>Görev 1:</strong> 4 yöntemi hem eğitim haritalarında hem de <strong>daha önce görmediği (unfamiliar)</strong> farklı boyut ve engel oranındaki test haritalarında çalıştırmak.</li>
+    <li><strong>Görev 2:</strong> Şu metrikleri tabloya dökmek: Genişletilen Düğüm Sayısı (Node Expansions), Çalışma Süresi (Runtime), Çözüm Kalitesi (Yol Uzunluğu).</li>
+    <li><strong>Görev 3:</strong> <code>matplotlib</code> kullanarak karşılaştırmalı grafikler (bar/line chart) ve örnek bir labirent üzerinde A*'ın nasıl yol bulduğunu gösteren görseller üretmek.</li>
+    <li><strong>Görev 4:</strong> Evrimleşen en iyi kuralları insan tarafından okunabilir (yorumlanabilir) şekilde listelemek.</li>
+  </ul>
+</div>
+
+<div class="role">
+  <h3><span class="badge">Üye 4</span> Literatür Taraması, Rapor &amp; 5 Dk Sunum</h3>
+  <ul>
+    <li><strong>Görev 1 (Literatür):</strong> A*, Knowledge-Guided Search ve Evolutionary Algorithms konularında <strong>5–10 akademik makale</strong> bulup kısa özetlerini çıkarmak.</li>
+    <li><strong>Görev 2 (Rapor):</strong> ALMS'ye yüklenecek proje raporunu hazırlamak (Problem tanımı, Yöntem, 4'lü karşılaştırma tabloları, Üye 3'ün grafikleri, Sonuç).</li>
+    <li><strong>Görev 3 (Sunum):</strong> 5 dakikalık sunum slaytlarını hazırlamak (en fazla 6–8 slayt: Problem, Yöntem, Canlı/Görsel Örnek, Sonuç Grafikleri, Çıkarımlar).</li>
+    <li><strong>Görev 4:</strong> Sunum provası ve ALMS yükleme kontrolü.</li>
+  </ul>
+</div>
+
+<h2>3. Zaman Planı ve İş Akışı</h2>
+<table>
+  <tr>
+    <th>Aşama</th>
+    <th>Yapılacak İş</th>
+    <th>Sorumlu</th>
+  </tr>
+  <tr>
+    <td><strong>1. Adım</strong></td>
+    <td>Grid Labirent + Standart A* kodunun yazılması</td>
+    <td>Üye 1</td>
+  </tr>
+  <tr>
+    <td><strong>2. Adım</strong></td>
+    <td>GA + Kural yapısının A*'a entegre edilmesi (paralelde Literatür taraması)</td>
+    <td>Üye 2 &amp; Üye 4</td>
+  </tr>
+  <tr>
+    <td><strong>3. Adım</strong></td>
+    <td>4 yöntemin test edilmesi, verilerin ve grafiklerin üretilmesi</td>
+    <td>Üye 3</td>
+  </tr>
+  <tr>
+    <td><strong>4. Adım</strong></td>
+    <td>Raporun yazılması, 5 dk sunumun hazırlanması ve ALMS'ye yükleme</td>
+    <td>Üye 4 &amp; Tüm Grup</td>
+  </tr>
+</table>
+
+</body>
+</html>
