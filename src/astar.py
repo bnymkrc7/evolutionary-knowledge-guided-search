@@ -5,7 +5,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 from grid_env import Coord, GridMaze
 
-# Kural degerlendirici: (maze, current, action_name, next_pos) -> priority_bonus (float)
+# Kural degerlendirici: (maze, current, action_name, next_pos) -> oncelik degeri (float, kucuk olan once secilir)
 RuleEvaluator = Callable[[GridMaze, Coord, str, Coord], float]
 
 
