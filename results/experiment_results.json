@@ -1,0 +1,199 @@
+{
+  "metadata": {
+    "train_maze_count": 36,
+    "train_size": "20x20",
+    "train_obstacle_probs": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "train_seed_range": [
+      1000,
+      1011
+    ],
+    "unseen_test_maze_count_per_scenario": 50,
+    "unseen_test_seed_range": [
+      0,
+      49
+    ],
+    "random_rule_set_count": 10,
+    "random_rule_generator_seed": 7,
+    "optimality_verified_all_maps": true,
+    "handcrafted_weights": {
+      "hedef_yonu": 2,
+      "ana_eksen": 1,
+      "cikmaz_sokak": -2,
+      "acik_alan": 1,
+      "hedef_yonu_kapali": -2,
+      "hedefe_yakinlik": 1
+    },
+    "evolved_weights": {
+      "hedef_yonu": 1,
+      "ana_eksen": 2,
+      "cikmaz_sokak": -3,
+      "acik_alan": 1,
+      "hedef_yonu_kapali": -3,
+      "hedefe_yakinlik": 2
+    }
+  },
+  "training_results": {
+    "Standart A*": {
+      "avg_expansions": 198.5,
+      "avg_runtime_ms": 0.722038889054804,
+      "avg_path_len": 38.72222222222222,
+      "expansion_reduction_pct": 0.0,
+      "optimality_preserved": true
+    },
+    "El ile Kurallı": {
+      "avg_expansions": 67.02777777777777,
+      "avg_runtime_ms": 0.9737027778303147,
+      "avg_path_len": 38.72222222222222,
+      "expansion_reduction_pct": 66.23285754268122,
+      "optimality_preserved": true
+    },
+    "Rastgele Kurallı": {
+      "avg_expansions": 159.57777777777778,
+      "avg_runtime_ms": 2.1038658334873617,
+      "avg_path_len": 38.72222222222222,
+      "expansion_reduction_pct": 19.608172404142177,
+      "optimality_preserved": true
+    },
+    "Evrimsel (GA)": {
+      "avg_expansions": 66.97222222222223,
+      "avg_runtime_ms": 1.292038886781989,
+      "avg_path_len": 38.72222222222222,
+      "expansion_reduction_pct": 66.26084522809963,
+      "optimality_preserved": true
+    }
+  },
+  "unseen_test_results": {
+    "20x20 (%25)": {
+      "Standart A*": {
+        "avg_expansions": 170.62,
+        "avg_runtime_ms": 0.6146459997398779,
+        "avg_path_len": 38.4,
+        "expansion_reduction_pct": 0.0,
+        "optimality_preserved": true
+      },
+      "El ile Kurallı": {
+        "avg_expansions": 52.54,
+        "avg_runtime_ms": 1.058002000208944,
+        "avg_path_len": 38.4,
+        "expansion_reduction_pct": 69.20642363146172,
+        "optimality_preserved": true
+      },
+      "Rastgele Kurallı": {
+        "avg_expansions": 135.98,
+        "avg_runtime_ms": 1.7989946001616772,
+        "avg_path_len": 38.4,
+        "expansion_reduction_pct": 20.30242644473099,
+        "optimality_preserved": true
+      },
+      "Evrimsel (GA)": {
+        "avg_expansions": 54.08,
+        "avg_runtime_ms": 0.9114060009596869,
+        "avg_path_len": 38.4,
+        "expansion_reduction_pct": 68.30383307935763,
+        "optimality_preserved": true
+      }
+    },
+    "30x30 (%30)": {
+      "Standart A*": {
+        "avg_expansions": 272.24,
+        "avg_runtime_ms": 0.879601999768056,
+        "avg_path_len": 59.52,
+        "expansion_reduction_pct": 0.0,
+        "optimality_preserved": true
+      },
+      "El ile Kurallı": {
+        "avg_expansions": 136.06,
+        "avg_runtime_ms": 2.5878139992710203,
+        "avg_path_len": 59.52,
+        "expansion_reduction_pct": 50.02203937702028,
+        "optimality_preserved": true
+      },
+      "Rastgele Kurallı": {
+        "avg_expansions": 230.98600000000002,
+        "avg_runtime_ms": 3.149160800356185,
+        "avg_path_len": 59.52,
+        "expansion_reduction_pct": 15.153540993241254,
+        "optimality_preserved": true
+      },
+      "Evrimsel (GA)": {
+        "avg_expansions": 135.28,
+        "avg_runtime_ms": 2.333725999633316,
+        "avg_path_len": 59.52,
+        "expansion_reduction_pct": 50.308551278283865,
+        "optimality_preserved": true
+      }
+    },
+    "40x40 (%25)": {
+      "Standart A*": {
+        "avg_expansions": 605.86,
+        "avg_runtime_ms": 2.0603300008224323,
+        "avg_path_len": 78.28,
+        "expansion_reduction_pct": 0.0,
+        "optimality_preserved": true
+      },
+      "El ile Kurallı": {
+        "avg_expansions": 133.1,
+        "avg_runtime_ms": 2.81263199984096,
+        "avg_path_len": 78.28,
+        "expansion_reduction_pct": 78.0312283365794,
+        "optimality_preserved": true
+      },
+      "Rastgele Kurallı": {
+        "avg_expansions": 463.57,
+        "avg_runtime_ms": 5.950796200253535,
+        "avg_path_len": 78.28,
+        "expansion_reduction_pct": 23.48562374145843,
+        "optimality_preserved": true
+      },
+      "Evrimsel (GA)": {
+        "avg_expansions": 128.96,
+        "avg_runtime_ms": 2.450149999349378,
+        "avg_path_len": 78.28,
+        "expansion_reduction_pct": 78.71455451754531,
+        "optimality_preserved": true
+      }
+    },
+    "40x40 (%35)": {
+      "Standart A*": {
+        "avg_expansions": 443.9,
+        "avg_runtime_ms": 1.2954440011526458,
+        "avg_path_len": 86.44,
+        "expansion_reduction_pct": 0.0,
+        "optimality_preserved": true
+      },
+      "El ile Kurallı": {
+        "avg_expansions": 333.34,
+        "avg_runtime_ms": 5.009145999501925,
+        "avg_path_len": 86.44,
+        "expansion_reduction_pct": 24.90651047533229,
+        "optimality_preserved": true
+      },
+      "Rastgele Kurallı": {
+        "avg_expansions": 411.98999999999995,
+        "avg_runtime_ms": 5.187164999661036,
+        "avg_path_len": 86.44,
+        "expansion_reduction_pct": 7.188555981076828,
+        "optimality_preserved": true
+      },
+      "Evrimsel (GA)": {
+        "avg_expansions": 334.68,
+        "avg_runtime_ms": 5.1113659993279725,
+        "avg_path_len": 86.44,
+        "expansion_reduction_pct": 24.60464068483892,
+        "optimality_preserved": true
+      }
+    }
+  },
+  "maze_comparison_example": {
+    "scenario": "30x30 (%30 Engel)",
+    "seed": 3,
+    "path_length": 58,
+    "standard_expansions": 398,
+    "evolved_expansions": 67,
+    "expansion_reduction_pct": 83.17
+  }
+}

@@ -1,7 +1,7 @@
 import heapq
 import time
-from dataclasses import dataclass
-from typing import Callable, Dict, List, Optional, Tuple
+from dataclasses import dataclass, field
+from typing import Callable, Dict, List, Optional, Set, Tuple
 
 from grid_env import Coord, GridMaze
 
@@ -16,6 +16,7 @@ class SearchResult:
     path_length: int
     node_expansions: int
     runtime_ms: float
+    expanded_nodes: Set[Coord] = field(default_factory=set)
 
 
 def manhattan(a: Coord, b: Coord) -> int:
@@ -60,6 +61,7 @@ def astar_search(
                 path_length=len(path) - 1,
                 node_expansions=node_expansions,
                 runtime_ms=runtime_ms,
+                expanded_nodes=closed,
             )
 
         for action_name, neighbor in maze.get_neighbors(current):
@@ -81,6 +83,7 @@ def astar_search(
         path_length=0,
         node_expansions=node_expansions,
         runtime_ms=runtime_ms,
+        expanded_nodes=closed,
     )
 
 
